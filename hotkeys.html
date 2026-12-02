@@ -14,10 +14,10 @@
 <aside class="side" aria-label="Этапы тренировки">
   <div class="side-brand"><span>⌨️</span> KIBERONE</div>
   <ol class="route-steps">
-  <li class="nav-item"><span class="ic" aria-hidden="true">1</span> Скорость печати</li>
-  <li class="nav-item"><span class="ic" aria-hidden="true">2</span> Буквопад</li>
-  <li class="nav-item active" aria-current="step"><span class="ic" aria-hidden="true">3</span> Горячие клавиши</li>
-  <li class="nav-item"><span class="ic" aria-hidden="true">4</span> Поиск без таймера</li>
+  <li><a class="nav-item" href="typing-trainer.html"><span class="ic" aria-hidden="true">1</span> Скорость печати</a></li>
+  <li><a class="nav-item" href="game.html"><span class="ic" aria-hidden="true">2</span> Буквопад</a></li>
+  <li><a class="nav-item active" aria-current="step" href="hotkeys.html"><span class="ic" aria-hidden="true">3</span> Горячие клавиши</a></li>
+  <li><a class="nav-item" href="keyboard-games.html"><span class="ic" aria-hidden="true">4</span> Поиск без таймера</a></li>
   </ol>
 </aside>
 
@@ -46,7 +46,6 @@
       <p class="task-desc" id="taskDesc">скопировать выделённое</p>
       <div class="caps" id="caps"></div>
       <div class="feedback" id="feedback">Нажми сочетание клавиш</div>
-      <p id="routeGoal">Выполни пять команд, чтобы открыть поиск.</p>
       <div class="counters">
         <div class="t"><b id="cCorrect">0</b><span>верно</span></div>
         <div class="p"><b id="cStreak">0</b><span>серия</span></div>
@@ -67,9 +66,10 @@
   <div class="actions">
     <button class="btn yellow" id="skip">⏭️ Пропустить</button>
     <button class="btn pink" id="restart">🔄 Начать заново</button>
+    <a class="btn blue route-next" href="keyboard-games.html">Дальше: Поиск без таймера</a>
   </div>
 
-  <p id="routeNext" hidden><a class="btn blue route-next" href="keyboard-games.html">Дальше: Поиск без таймера</a></p>
+
 
   <div class="cheat">
     <div class="cheat-head">

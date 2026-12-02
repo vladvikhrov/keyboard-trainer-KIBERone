@@ -127,11 +127,7 @@
 
   function onCorrect(){
     correct++; attempts++; streak++;
-    if (correct >= 5){
-      K.routeComplete();
-      el('routeGoal').hidden = true;
-      el('routeNext').hidden = false;
-    }
+    if (correct === 5) K.routeComplete();
     guard.right();
     if (streak > bestStreak) bestStreak = streak;
     el('cCorrect').textContent = correct;
