@@ -116,7 +116,7 @@
     if (!code) return false;
     if (code.indexOf('Key') === 0) return true;                 // буквы
     return ['ArrowLeft','ArrowRight','ArrowUp','ArrowDown',
-            'Enter','Tab'].indexOf(code) !== -1;
+            'Enter'].indexOf(code) !== -1;
   }
 
   /* защита от стучания: таймер проверки стоит, пока висит предупреждение */
@@ -127,6 +127,11 @@
 
   function onCorrect(){
     correct++; attempts++; streak++;
+    if (correct >= 5){
+      K.routeComplete();
+      el('routeGoal').hidden = true;
+      el('routeNext').hidden = false;
+    }
     guard.right();
     if (streak > bestStreak) bestStreak = streak;
     el('cCorrect').textContent = correct;
@@ -150,15 +155,17 @@
   }
 
   document.addEventListener('keydown', function(e){
-    if (finished || lockNext) return;
+    if (finished || lockNext || e.repeat) return;
+    if (e.code === 'Enter' && !e.shiftKey && !e.ctrlKey && !e.metaKey && !e.altKey &&
+        e.target.closest('a, button')) return;
     var k = e.key;
 
     // одиночные модификаторы — ждём вторую клавишу; смена раскладки (Alt + Shift) не считается ответом
     if (k === 'Control' || k === 'Shift' || k === 'Alt' || k === 'Meta' || k === 'OS') return;
 
     if (!isMainKey(e.code)) return;                   // реагируем только на «основные» клавиши
-    // гасим действия браузера (сохранить, найти, выделить всё, Tab-уход фокуса и т.п.)
-    if (e.ctrlKey || e.metaKey || e.altKey || e.code === 'Tab') e.preventDefault();
+    // гасим действия браузера: сохранить, найти, выделить всё и т.п.
+    if (e.ctrlKey || e.metaKey || e.altKey) e.preventDefault();
 
     if (mode === 'test' && !started){ started = true; startTimer(); }
 

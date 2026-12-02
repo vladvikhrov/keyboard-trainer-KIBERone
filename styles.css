@@ -561,9 +561,89 @@ footer{margin-top:26px;font-size:13px;color:rgba(255,255,255,.45);text-align:cen
 @keyframes wave{0%,100%{transform:rotate(0)}30%{transform:rotate(-14deg)}70%{transform:rotate(14deg)}}
 
 
-/* ========================================================================
-   Новогоднее оформление (common.js → NEW_YEAR = true ставит body.newyear)
-   ======================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .mash-card, .mash-ic{animation:none}
+}
+
+.route-steps{display:flex;flex-direction:column;gap:6px;list-style:none;padding:0;margin:0}
+.route-steps .nav-item:not(.active){color:rgba(255,255,255,.72)}
+.route-steps .nav-item:hover{transform:none}
+.route-steps .nav-item:not(.active):hover{background:none}
+.route-next{text-decoration:none}
+.results .route-next{margin-top:16px}
+@media (max-width:860px) {
+  .route-steps{flex-direction:row;flex-wrap:wrap}
+}
+
+/* ---------- игры с клавишами ---------- */
+.page-keyboard-games .nav-item.active{background:var(--blue);color:var(--ink)}
+.kg-picker{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:22px}
+.kg-choice{
+  --game-color:var(--yellow);
+  display:grid;align-content:start;gap:6px;text-align:left;
+  padding:14px 15px;border:2px solid rgba(255,255,255,.24);border-top:5px solid var(--game-color);
+  border-radius:16px;background:rgba(255,255,255,.09);color:white;
+}
+.kg-choice[data-game="robot"]{--game-color:var(--teal)}
+.kg-choice[data-game="pairs"]{--game-color:var(--blue)}
+.kg-choice>span{font-size:27px;line-height:1.15}
+.kg-choice strong{font-size:17px}
+.kg-choice small{font-size:14px;line-height:1.3;color:#e8deff}
+.kg-choice:hover{background:rgba(255,255,255,.18)}
+.kg-choice[aria-pressed="true"]{border-color:var(--game-color);background:var(--game-color);color:var(--ink)}
+.kg-choice[aria-pressed="true"] small{color:inherit}
+.kg-choice:focus-visible,.kg-answer:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+.kg-stage{text-align:center}
+.kg-stage h2{font-size:clamp(23px,4vw,34px);margin:0 0 12px}
+.kg-stage h2:focus-visible{outline:2px solid var(--violet);outline-offset:4px;border-radius:6px}
+.kg-variants{display:flex;justify-content:center;flex-wrap:wrap;gap:7px;margin:0 0 14px}
+.kg-variants[hidden]{display:none}
+.kg-variant{
+  padding:8px 12px;border:2px solid #d9cbf4;border-radius:10px;
+  background:var(--lilac);color:var(--ink);font-size:14px;font-weight:bold;
+}
+.kg-variant:hover{border-color:var(--violet)}
+.kg-variant[aria-pressed="true"]{background:var(--violet);color:white;border-color:var(--violet)}
+.kg-variant:focus-visible{outline:3px solid var(--deep);outline-offset:2px}
+.kg-progress{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;font-weight:bold;margin-bottom:10px}
+.kg-progress progress{accent-color:var(--violet);width:min(180px,100%);height:13px}
+.kg-instruction{margin:0 auto 16px;max-width:49ch;line-height:1.4}
+.kg-board{display:grid;justify-items:center;gap:12px}
+.kg-combo{display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.kg-key{
+  border:1px solid #cfc3ee;border-bottom:4px solid #cfc3ee;border-radius:9px;
+  background:#fff;color:var(--ink);padding:5px 10px;
+  font:inherit;font-size:clamp(17px,3vw,22px);font-weight:bold;line-height:1.3;
+}
+.kg-modifier{background:#c9f6ef;border-color:#62c9ba}
+.kg-plus{font-weight:bold;color:#51417e}
+.kg-stars{display:flex;justify-content:center;gap:clamp(3px,1.2vw,10px);font-size:clamp(21px,5vw,31px);color:#716595}
+.kg-stars .earned{color:#9e5100}
+.kg-letter,.kg-finish{font-weight:bold;font-size:clamp(38px,7vw,62px);line-height:1.12}
+.kg-grid{display:grid;grid-template-columns:repeat(var(--columns,3),clamp(31px,10vw,58px));gap:4px;border-radius:13px;background:#ddd2f8;padding:4px}
+.kg-cell{display:grid;place-items:center;aspect-ratio:1;border-radius:8px;background:var(--lilac);font-size:26px;color:#7967a1}
+.kg-cell.wall{background:#50417c;box-shadow:inset 0 -4px 0 #362658}
+.kg-parts{color:#126451}
+.kg-route{display:flex;justify-content:center;flex-wrap:wrap;gap:6px}
+.kg-route-step{display:grid;place-items:center;width:35px;height:32px;border-radius:8px;background:var(--lilac);font-weight:bold;font-size:21px}
+.kg-route-step.current{background:var(--yellow);outline:2px solid #795c00}
+.kg-route-step.done{background:#c9f6ef}
+.kg-task{font-size:clamp(21px,4vw,30px);font-weight:bold;margin:4px 0}
+.kg-answers{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.kg-answer{border:2px solid #ddd2f8;background:var(--lilac);color:var(--ink);border-radius:12px;padding:8px;min-height:44px;font-size:16px;font-weight:bold}
+.kg-answer:hover,.kg-answer:focus-visible{border-color:var(--violet)}
+.kg-feedback{min-height:1.5em;margin:14px 0;line-height:1.45;font-weight:bold}
+.kg-feedback.good{color:#126451}
+.kg-feedback.retry{color:#7b4406}
+@media (max-width:540px) {
+  .kg-picker{grid-template-columns:1fr;gap:8px}
+  .kg-choice{grid-template-columns:auto 1fr;align-items:center;column-gap:12px;padding-block:10px}
+  .kg-choice>span{grid-row:span 2}
+}
+
+.kg-search{box-sizing:border-box;width:min(100%, 340px);font:inherit;padding:10px 12px;border:2px solid var(--violet);border-radius:10px}
+.kg-search-list{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+
 .newyear{
     --deep:#0B1D45;
     background:
@@ -599,169 +679,18 @@ footer{margin-top:26px;font-size:13px;color:rgba(255,255,255,.45);text-align:cen
 .newyear .side-brand::before{content:"🎄"}
 .newyear .brand{background:linear-gradient(135deg,#FF4D5E,#D62839);color:#fff}
 .newyear .brand::before{content:"🎅 "}
-.newyear .brand::after{content:" · С Новым годом!"}
+
 .newyear h1{position:relative}
-/* «снежная шапка» на белых карточках */
-.newyear .stage{border-top:8px solid #E8F4FF}
-.newyear .stage::before{
-    content:"";position:absolute;left:18px;right:18px;top:-14px;height:14px;z-index:3;pointer-events:none;
-    background:radial-gradient(circle at 10px 14px, #fff 9px, transparent 10px) 0 0/26px 14px repeat-x;
-  }
-.newyear .side-foot::before{content:"❄️ ";}
-
-/* пункт меню «Новогодние сани»: всегда светится праздничными цветами */
-.nav-item.festive{
-    position:relative;
-    background:linear-gradient(90deg,#D62839,#2DB36F,#FFD60A,#D62839);
-    background-size:300% 100%;
-    color:#fff;text-shadow:0 1px 0 rgba(0,0,0,.35);
-    box-shadow:0 0 0 2px rgba(255,255,255,.35), 0 0 18px rgba(255,214,10,.45);
-    animation:festive 5s linear infinite, festglow 1.8s ease-in-out infinite alternate;
-  }
-.nav-item.festive:hover{background-size:300% 100%;filter:brightness(1.1)}
-.nav-item.festive.active{box-shadow:0 0 0 3px #fff, 0 0 26px rgba(255,214,10,.7), 0 5px 0 rgba(0,0,0,.22)}
-.new-badge{
-    margin-left:auto;font-style:normal;font-size:10px;letter-spacing:.06em;
-    background:#fff;color:#D62839;border-radius:999px;padding:2px 7px;
-    animation:pop 1.6s ease-in-out infinite;
-  }
-@keyframes festive{from{background-position:0 0}to{background-position:300% 0}}
-@keyframes festglow{from{box-shadow:0 0 0 2px rgba(255,255,255,.35), 0 0 10px rgba(255,214,10,.3)}to{box-shadow:0 0 0 2px rgba(255,255,255,.6), 0 0 24px rgba(255,214,10,.75)}}
-
-
-/* ========================================================================
-   Страница «Новогодние сани» (игра)
-   ======================================================================== */
-.page-newyear .howto{margin:0 0 14px;background:rgba(255,255,255,.06);border-radius:14px;color:var(--muted);font-size:15px}
-.page-newyear .howto summary{cursor:pointer;padding:10px 15px;font-weight:bold;color:#fff;list-style:none;user-select:none}
-.page-newyear .howto summary::-webkit-details-marker{display:none}
-.page-newyear .howto summary::after{content:" ▾";color:var(--muted)}
-.page-newyear .howto[open] summary::after{content:" ▴"}
-.page-newyear .howto ul{margin:0;padding:0 18px 12px 36px;line-height:1.55}
-.page-newyear .howto b{color:#fff}
-
-.page-newyear .panel{padding:10px 12px;margin-bottom:12px}
-.page-newyear .hud{display:flex;align-items:center;gap:10px;margin-left:auto;flex-wrap:wrap}
-.page-newyear .stats{display:flex;gap:16px;font-size:12px;color:var(--muted);text-align:center}
-.page-newyear .stats b{display:block;font-size:22px;line-height:1;font-variant-numeric:tabular-nums}
-.page-newyear .stats .t b{color:var(--teal)}
-.page-newyear .stats .p b{color:var(--yellow)}
-.page-newyear .lives{display:flex;gap:2px;font-size:20px;line-height:1}
-.page-newyear .lives span{transition:opacity .2s ease, filter .2s ease}
-.page-newyear .lives span.lost{opacity:.2;filter:grayscale(1)}
-.page-newyear .toggle{margin-left:0;font-size:18px;padding:8px 12px}
-.page-newyear .toggle:disabled{opacity:.45;cursor:default;filter:none;transform:none}
-.page-newyear .clock{padding:8px 14px}
-.page-newyear .clock span{display:none}
-.page-newyear .record{margin:0 0 12px;padding:8px 14px}
-
-.page-newyear .stage{padding:0;overflow:visible;min-height:0}
-.page-newyear .field{
-    position:relative;overflow:hidden;border-radius:var(--radius) var(--radius) 0 0;
-    height:clamp(210px, calc(100vh - 490px), 460px);
-    background:linear-gradient(180deg,#0F2A5F 0%,#24508F 60%,#9CC7F0 88%,#F2F8FF 88%,#FFFFFF 100%);
-  }
-.page-newyear .lanes{position:absolute;inset:0;display:flex;pointer-events:none}
-.page-newyear .lane{flex:1 1 0;border-right:1px dashed rgba(255,255,255,.10);transition:background .2s ease}
-.page-newyear .lane:last-child{border-right:none}
-.page-newyear .lane.target{background:linear-gradient(180deg,transparent 40%,rgba(255,214,10,.22))}
-.page-newyear .lane.here{background:linear-gradient(180deg,transparent 60%,rgba(45,216,129,.25))}
-.page-newyear .lane.here.target{background:linear-gradient(180deg,transparent 30%,rgba(45,216,129,.45))}
-
-.page-newyear .sled{
-    position:absolute;bottom:4px;height:64px;width:80px;margin-left:-40px;
-    display:flex;align-items:center;justify-content:center;
-    font-size:54px;line-height:1;transition:left .22s ease;z-index:1;
-    filter:drop-shadow(0 4px 0 rgba(0,0,0,.18));
-  }
-.page-newyear .sled-body{display:inline-block;transform:scaleX(-1)}
-
-.page-newyear .gift{
-    position:absolute;top:0;width:54px;height:54px;
-    display:flex;align-items:center;justify-content:center;
-    font-size:40px;line-height:1;will-change:transform;
-    filter:drop-shadow(0 3px 2px rgba(0,0,0,.3));
-  }
-.page-newyear .gift b{
-    position:absolute;right:-12px;top:-6px;font-size:13px;
-    background:var(--yellow);color:var(--ink);border-radius:999px;padding:2px 6px;
-  }
-.page-newyear .gift.hit{animation:gifthit .4s ease forwards}
-.page-newyear .gift.miss{animation:miss .45s ease forwards;filter:grayscale(1)}
-.page-newyear .plus{
-    position:absolute;bottom:76px;transform:translateX(-50%);
-    font-weight:bold;font-size:22px;pointer-events:none;
-    animation:floatup .9s ease forwards;
-  }
-.page-newyear .plus.ok{color:#2DD881;text-shadow:0 2px 0 rgba(0,0,0,.3)}
-.page-newyear .plus.bad{color:#FF6B7A;text-shadow:0 2px 0 rgba(0,0,0,.3)}
-
-/* строка со словами под полем */
-.page-newyear .wordbar{
-    display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:stretch;
-    padding:14px;border-top:3px dashed #E5DEFA;
-  }
-.page-newyear .word{
-    display:flex;align-items:center;gap:10px;justify-content:center;flex-wrap:wrap;
-    background:var(--lilac);border-radius:18px;padding:12px 14px;
-    border-bottom:5px solid #DAD0F5;transition:opacity .15s ease, background .15s ease;
-    min-height:68px;
-  }
-.page-newyear .word .arrow{font-size:24px}
-.page-newyear .word .w{
-    font-family:"Courier New",Consolas,"DejaVu Sans Mono",monospace;
-    font-size:clamp(20px,3.2vw,30px);font-weight:bold;letter-spacing:2px;color:#5B4B8A;
-  }
-.page-newyear .word .w i{font-style:normal;border-radius:5px;padding:0 1px}
-.page-newyear .word .w i.ok{color:var(--teal)}
-.page-newyear .word .w i.cur{background:var(--yellow);color:var(--ink)}
-.page-newyear .word.tier1{background:#E6FBF3;border-bottom-color:#B8EED8}
-.page-newyear .word.tier2{background:#FFF6D6;border-bottom-color:#F3DF94}
-.page-newyear .word.tier3{background:#FFE3E7;border-bottom-color:#F6B3BD}
-.page-newyear .word.dim{opacity:.35}
-.page-newyear .word.blocked{opacity:.35;background:#EEE;border-bottom-color:#DDD}
-.page-newyear .word.blocked .w{font-family:inherit;font-size:16px;letter-spacing:0;color:#888}
-.page-newyear .typed{
-    display:flex;flex-direction:column;align-items:center;justify-content:center;
-    min-width:120px;padding:6px 10px;color:var(--soft);
-  }
-.page-newyear .typed-label{font-size:12px}
-.page-newyear .typed b{font-family:"Courier New",Consolas,monospace;font-size:24px;color:var(--violet);letter-spacing:2px}
-.page-newyear .wordbar.shake{animation:shake .18s}
-
-.page-newyear .overlay{
-    position:absolute;inset:0;z-index:2;
-    background:rgba(255,255,255,.92);
-    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
-    color:var(--violet);font-weight:bold;font-size:20px;text-align:center;padding:16px;cursor:pointer;
-  }
-.page-newyear .overlay.hidden{display:none}
-.page-newyear .overlay small{font-weight:normal;color:var(--soft);font-size:14px;max-width:46ch;line-height:1.45}
-.page-newyear .overlay .big{font-size:56px;line-height:1;color:#D62839}
-.page-newyear .overlay .btn[hidden]{display:none}
-
-.page-newyear .results{padding:22px}
-.page-newyear .results.show{display:block}
-.page-newyear .results h2{color:#D62839}
-.page-newyear .results .actions{justify-content:center;margin-top:16px}
-.page-newyear .score{flex:1 1 120px;min-width:110px}
-.page-newyear .stage.finished .field, .page-newyear .stage.finished .wordbar{display:none}
-.page-newyear .nav-item.festive.active{color:#fff}
-
-@media (max-width:640px) {
-  .page-newyear .wordbar{grid-template-columns:1fr 1fr}
-  .page-newyear .typed{grid-column:1 / -1;order:3}
-}
-@media (max-width:860px) {
-  .page-newyear .field{height:clamp(210px, calc(100vh - 540px), 420px)}
-}
-
-@keyframes gifthit{to{transform:var(--at) scale(.3) translateY(60px);opacity:0}}
-@keyframes floatup{from{opacity:1;margin-bottom:0}to{opacity:0;margin-bottom:50px}}
-
-@media (prefers-reduced-motion: reduce) {
-  .bulb, .nav-item.festive, .new-badge, .mash-card, .mash-ic, .page-newyear .plus,
-  .page-newyear .wordbar.shake{animation:none}
-  .page-newyear .gift.hit, .page-newyear .gift.miss{animation:none;opacity:0}
-  .page-newyear .sled{transition:none}
-}
+@media(prefers-reduced-motion:reduce){.bulb{animation:none}}
+.step-label{color:inherit;text-decoration:none}
+a.step-label:hover,a.step-label:focus-visible{text-decoration:underline}
+.step-label small{margin-inline-start:.45em;font-size:.72em}
+.winter-notice{border:0;background:transparent;color:#fff;text-align:center;padding:18px;max-width:min(96vw,480px)}
+.winter-notice::backdrop{background:rgba(8,29,59,.91)}
+.winter-notice .symbol{display:block;font-size:clamp(54px,10vw,110px)}
+.winter-notice h2{margin:.25em 0;font-size:clamp(25px,5vw,40px)}
+.winter-notice p{font-size:18px;line-height:1.55}
+.winter-notice.reward{width:100vw;height:100dvh;max-width:none;max-height:none;overflow:hidden}
+.winter-notice.reward[open]{display:grid;place-items:center}
+.newyear .brand::before{content:"🎄 "}
+.garland::after{content:"❄";position:absolute;top:3px;left:48%;color:#e1f4ff;font-size:17px}

@@ -255,6 +255,7 @@
   }
 
   function finish(){
+    K.routeComplete();
     clearInterval(timer); timer = null;
     finished = true;
     var minutes = DURATIONS[durIdx] / 60;
@@ -326,7 +327,7 @@
 
   capture.addEventListener('keydown', function(e){
     if (e.ctrlKey || e.metaKey || e.altKey) return;
-    if (e.key === 'Backspace' || e.key === 'Tab'){ e.preventDefault(); return; }
+    if (e.key === 'Backspace'){ e.preventDefault(); return; }
     if (e.key === 'Enter'){ e.preventDefault(); handleChar(' '); return; }
     if (e.key && e.key.length === 1){
       e.preventDefault();

@@ -286,6 +286,7 @@
   function resume(){ if (phase === 'paused') countdown(); }
 
   function finish(won){
+    K.routeComplete();
     cancelAnimationFrame(raf); raf = 0;
     phase = 'over';
     clearLetters();

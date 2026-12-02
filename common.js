@@ -136,11 +136,6 @@
     return map;
   }
 
-  /* ---------- новогоднее оформление ----------
-     NEW_YEAR = true — снег, гирлянда и зимние цвета на всех страницах.
-     После праздников поставь false, и тренажёр вернётся к обычному виду. */
-  var NEW_YEAR = true;
-
   function startSnow(){
     var cv = document.createElement('canvas');
     cv.id = 'snow';
@@ -190,7 +185,7 @@
     document.body.appendChild(g);
   }
 
-  if (NEW_YEAR){
+  {
     document.body.classList.add('newyear');
     addGarland();
     if (!reduceMotion) startSnow();
@@ -295,7 +290,6 @@
   }
 
   window.KIBER = {
-    newYear: NEW_YEAR,
     mashGuard: mashGuard,
     reduceMotion: reduceMotion,
     session: session,
