@@ -13,7 +13,7 @@
   }
   function save(state){
     const data = JSON.stringify(Object.fromEntries(
-      Object.entries(state).filter(([name]) => /^earned[0-3]$/.test(name))
+      Object.entries(state).filter(([name]) => /^earned[0-2]$/.test(name))
     ));
     try { if (file) window.name = key + data; else sessionStorage.setItem(key,data); } catch {}
   }
