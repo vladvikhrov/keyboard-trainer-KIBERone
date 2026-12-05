@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Найди клавишу — KIBERONE</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="page-key-finder">
+<canvas id="confetti"></canvas>
+<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="blob b4"></div>
+
+<div class="app">
+<aside class="side" aria-label="Этапы тренировки">
+  <div class="side-brand"><span>⌨️</span> KIBERONE</div>
+  <ol class="route-steps">
+  <li><a class="nav-item" href="typing-trainer.html"><span class="ic" aria-hidden="true">1</span> Скорость печати</a></li>
+  <li><a class="nav-item" href="game.html"><span class="ic" aria-hidden="true">2</span> Буквопад</a></li>
+  <li><a class="nav-item" href="hotkeys.html"><span class="ic" aria-hidden="true">3</span> Горячие клавиши</a></li>
+  <li><a class="nav-item active" aria-current="step" href="key-finder.html"><span class="ic" aria-hidden="true">4</span> Найди клавишу</a></li>
+  </ol>
+</aside>
+
+<main class="wrap">
+  <header>
+    <h1><span class="kbd" aria-hidden="true">⌨️</span> Найди клавишу</h1>
+    <div class="brand">KIBERONE</div>
+  </header>
+  <p class="lead">Найди то, что на карточке, и нажми эту клавишу. Таймер запустится с первого нажатия. Раскладку переключать не нужно.</p>
+  <div class="panel">
+    <div class="modes" role="group" aria-label="Уровень сложности">
+      <button class="mode teal" data-level="easy" aria-pressed="true">🐢 Лёгкий</button>
+      <button class="mode pink" data-level="hard" aria-pressed="false">🚀 Сложный</button>
+    </div>
+    <div class="modes" role="group" aria-label="Длительность раунда">
+      <button class="mode yellow" data-seconds="60" aria-pressed="true">1 минута</button>
+      <button class="mode violet" data-seconds="180" aria-pressed="false">3 минуты</button>
+    </div>
+    <div class="spacer"></div>
+    <div class="clock" role="timer"><b id="finderTime">1:00</b><span>осталось</span></div>
+  </div>
+  <p class="record" id="finderRecord"></p>
+
+  <section class="stage finder-stage" id="finderStage" tabindex="0" aria-label="Поиск клавиш">
+    <div id="exercise">
+      <p class="finder-progress" id="progress"></p>
+      <div class="finder-target" id="target" aria-live="polite"></div>
+      <p class="finder-feedback" id="feedback" role="status"></p>
+      <div id="finderHint">
+        <p class="finder-finger" id="finger"></p>
+        <div class="keyboard show" id="finderKeyboard" aria-hidden="true"></div>
+      </div>
+    </div>
+    <div id="finderResults" hidden>
+      <h2>Раунд завершён!</h2>
+      <div class="scores">
+        <div class="score"><b id="finderCount">0</b><span>найдено клавиш</span></div>
+        <div class="score t"><b id="finderSpeed">0</b><span>клавиш в минуту</span></div>
+        <div class="score p"><b id="finderAccuracy">0%</b><span>точность</span></div>
+      </div>
+      <p class="rec-note" id="finderNote" role="status"></p>
+    </div>
+  </section>
+
+  <div class="actions">
+    <button class="btn teal" id="restart">🔄 Начать заново</button>
+  </div>
+</main>
+</div>
+
+<script src="common.js"></script>
+<script src="route.js"></script>
+<script src="key-finder.js"></script>
+</body>
+</html>

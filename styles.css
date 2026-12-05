@@ -620,3 +620,23 @@ footer{margin-top:26px;font-size:13px;color:rgba(255,255,255,.45);text-align:cen
 .winter-notice.reward[open]{display:grid;place-items:center}
 .newyear .brand::before{content:"🎄 "}
 .garland::after{content:"❄";position:absolute;top:3px;left:48%;color:#e1f4ff;font-size:17px}
+
+/* ---------- найди клавишу ---------- */
+.page-key-finder .nav-item.active{background:var(--yellow);color:var(--ink)}
+.finder-stage{text-align:center;margin-top:16px}
+.finder-stage:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+.finder-progress{margin:0 0 12px;color:var(--soft);font-weight:bold}
+.finder-target{
+  display:inline-block;padding:8px 20px;border-radius:16px;
+  background:var(--lilac);color:var(--ink);
+  font-size:clamp(34px,8vw,68px);font-weight:bold;line-height:1.15;
+}
+.finder-feedback{min-height:1.4em;margin:12px 0;color:var(--deep);font-weight:bold}
+.finder-feedback.wrong{color:#a51155}
+.finder-finger{margin:0 0 12px;font-weight:bold;color:var(--ink)}
+#finderKeyboard{max-width:680px;margin:0 auto}
+#finderKeyboard .key{font-size:clamp(9px,1.6vw,15px)}
+#finderKeyboard .key.is-target{background:var(--yellow);color:var(--ink);outline:2px solid var(--ink);outline-offset:-2px}
+@media (max-width:480px){
+  #finderKeyboard .krow{gap:2px}
+}
